@@ -18,6 +18,9 @@
 *.uvoptx
 /MDK-ARM/.vscode/
 /MDK-ARM/DebugConfig/
+/MDK-ARM/JLinkLog.txt
+/MDK-ARM/JLinkSettings.ini
+/MDK-ARM/EventRecorderStub.scvd
 
 # 调试日志、编辑器和操作系统生成的文件
 *.log

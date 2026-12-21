@@ -32,5 +32,6 @@
 #define APP_ENCODER_LINES               (1024U)
 #define APP_ENCODER_COUNTS_PER_REV      (APP_ENCODER_LINES * 4U)
 #define APP_MOTOR_POLE_PAIRS            (7U)
+#define APP_ENCODER_DIR                 (+1)     /* +1 或 -1；实测转向后再确定 */
 
 #endif

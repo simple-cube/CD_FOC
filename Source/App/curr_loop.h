@@ -16,5 +16,7 @@ extern volatile float g_ia_a;
 extern volatile float g_ib_a;
 extern volatile float g_ic_a;
 extern volatile float g_vbus_v;
+extern volatile float g_theta_m_rad;
+extern volatile float g_theta_e_rad;
 
 #endif
