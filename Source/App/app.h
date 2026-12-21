@@ -9,6 +9,8 @@
 #define APP_FAULT_ENC_START           (3U)   /* TIM3 编码器启动返回错误 */
 #define APP_FAULT_ADC_START           (4U)   /* ADC 注入组启动返回错误 */
 #define APP_FAULT_HW_TRIP_RUNTIME     (5U)   /* 运行中 PD2 变高 */
+#define APP_FAULT_AFE_CALIB_TIMEOUT   (6U)   /* 零偏标定等待超时 */
+#define APP_FAULT_AFE_OFFSET_RANGE    (7U)   /* 零偏超出 1.65 V 附近的允许范围 */
 
 void app_init(void);
 void app_loop(void);

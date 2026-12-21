@@ -5,6 +5,9 @@
 #include "BSP/bsp_enc_abz.h"
 #include "BSP/bsp_gpio.h"
 #include "BSP/bsp_pwm.h"
+#include "BSP/bsp_tick.h"
+#include "Config/app_cfg.h"
+#include "Drivers/afe.h"
 
 volatile uint8_t g_app_init_ok = 0U;
 volatile uint8_t g_app_fault_code = APP_FAULT_NONE;
@@ -14,6 +17,7 @@ void app_init(void)
     g_app_init_ok = 0U;
     g_app_fault_code = APP_FAULT_NONE;
     curr_loop_init();
+    afe_init();
     bsp_pwm_init();
 
     /* U25 的硬件故障锁存要靠 CLR 拉低来清除；此时 PWM 还没启动。 */
@@ -41,10 +45,34 @@ void app_init(void)
     /* 三相占空比相等时线电压为零；首次调试可以不接电机动力电。 */
     bsp_pwm_start();
 
+    /* 在 50% 零矢量下累计零电流样本，完成零偏标定。 */
+    afe_calib_start(APP_CURRENT_CALIB_SAMPLES);
     if (bsp_adc_start() == false)
     {
         bsp_pwm_stop();
         g_app_fault_code = APP_FAULT_ADC_START;
+        return;
+    }
+
+    {
+        uint32_t t_start = bsp_tick_ms();
+
+        while ((g_afe_calib_state == (uint8_t)AFE_CALIB_RUNNING)
+               && ((bsp_tick_ms() - t_start) < APP_CURRENT_CALIB_TIMEOUT_MS))
+        {
+        }
+    }
+
+    if (g_afe_calib_state == (uint8_t)AFE_CALIB_FAILED)
+    {
+        bsp_pwm_stop();
+        g_app_fault_code = APP_FAULT_AFE_OFFSET_RANGE;
+        return;
+    }
+    if (g_afe_calib_state != (uint8_t)AFE_CALIB_DONE)
+    {
+        bsp_pwm_stop();
+        g_app_fault_code = APP_FAULT_AFE_CALIB_TIMEOUT;
         return;
     }
 

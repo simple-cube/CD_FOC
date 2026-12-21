@@ -12,5 +12,9 @@ extern volatile uint16_t g_adc_ib_raw;
 extern volatile uint16_t g_adc_ic_raw;
 extern volatile uint16_t g_adc_vbus_raw;
 extern volatile uint16_t g_enc_raw;
+extern volatile float g_ia_a;
+extern volatile float g_ib_a;
+extern volatile float g_ic_a;
+extern volatile float g_vbus_v;
 
 #endif

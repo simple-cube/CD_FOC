@@ -18,6 +18,9 @@
 #define APP_ADC_VREF_V                  (3.3f)
 #define APP_ADC_FULL_SCALE              (4096.0f)
 #define APP_CURRENT_OFFSET_NOMINAL      (2048U)   /* 标称零偏，后续再实测标定 */
+#define APP_CURRENT_CALIB_SAMPLES       (1024U)   /* 20 kHz 下约 51 ms */
+#define APP_CURRENT_CALIB_TIMEOUT_MS    (200U)
+#define APP_CURRENT_OFFSET_TOL_V        (0.30f)   /* 零偏相对 1.65 V 的允许偏差 */
 
 /* V_BUS 分压：上端 100 kΩ，下端 4.7 kΩ。 */
 #define APP_VBUS_DIV_HIGH_OHM           (100000.0f)
