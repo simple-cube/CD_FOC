@@ -5,7 +5,7 @@
 
 void curr_loop_init(void);
 
-/* Raw values for debugger watch while bringing up the sampling chain. */
+/* 调试采样链时用这些全局变量在调试器 Watch 窗口观察原始值。 */
 extern volatile uint32_t g_loop_isr_count;
 extern volatile uint16_t g_adc_ia_raw;
 extern volatile uint16_t g_adc_ib_raw;
@@ -13,4 +13,4 @@ extern volatile uint16_t g_adc_ic_raw;
 extern volatile uint16_t g_adc_vbus_raw;
 extern volatile uint16_t g_enc_raw;
 
-#endif /* CURR_LOOP_H */
+#endif

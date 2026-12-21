@@ -2,8 +2,8 @@
 #define BSP_BOARD_H
 
 /*
- * Board V1.1 pin map. This header is only included by BSP .c files.
- * Upper layers never see GPIO port/pin names or the STM32 HAL.
+ * 开发板 V1.1 的引脚分配。这个头文件只给 BSP 的 .c 文件包含。
+ * 上层代码看不到 GPIO 端口、引脚名和 STM32 HAL。
  */
 #include "main.h"
 
@@ -16,4 +16,4 @@
 #define BSP_HW_ERROR_PORT           GPIOD
 #define BSP_HW_ERROR_PIN            GPIO_PIN_2
 
-#endif /* BSP_BOARD_H */
+#endif

@@ -28,8 +28,8 @@ void bsp_adc_read_injected(bsp_adc_raw_t *raw)
 }
 
 /*
- * HAL entry point stays inside BSP because ADC_HandleTypeDef is a vendor
- * type. It calls the App function registered through bsp_adc_set_callback().
+ * HAL 回调留在 BSP 内部，因为 ADC_HandleTypeDef 是芯片厂商类型。
+ * 它只调用通过 bsp_adc_set_callback() 注册进来的 App 函数。
  */
 void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 {

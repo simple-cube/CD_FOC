@@ -3,10 +3,10 @@
 
 #include <stdbool.h>
 
-/* Pulse CLR low, then release it. PRE must already be high. */
+/* 给 CLR 一个低脉冲再释放；调用前 PRE 必须已经是高电平。 */
 void bsp_gpio_hw_latch_clear(void);
 
-/* ERROR/Q from the U25 hardware fault latch. High means latched/shutdown. */
+/* 读取 U25 硬件故障锁存的 ERROR/Q；高电平表示已锁存并关断。 */
 bool bsp_gpio_hw_fault_is_latched(void);
 
-#endif /* BSP_GPIO_H */
+#endif

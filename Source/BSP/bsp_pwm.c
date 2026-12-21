@@ -38,14 +38,14 @@ void bsp_pwm_init(void)
     s_is_started = false;
 
     /*
-     * HAL_TIM_PWM_ConfigChannel configured PWM2, CH high, preload enabled.
-     * Loading the initial 50% values here avoids the Pulse=0 startup state.
+     * HAL_TIM_PWM_ConfigChannel 已经配好 PWM2、高有效和预装载。
+     * 这里先装入 50% 的初值，避免启动瞬间停在 Pulse=0 的状态。
      */
     bsp_pwm_write_one(APP_PWM_START_DUTY, &TIM8->CCR1);
     bsp_pwm_write_one(APP_PWM_START_DUTY, &TIM8->CCR2);
     bsp_pwm_write_one(APP_PWM_START_DUTY, &TIM8->CCR3);
 
-    /* Transfer the preloaded compare values before any output is enabled. */
+    /* 在使能任何输出之前，先把预装载的比较值搬到生效寄存器。 */
     TIM8->EGR |= TIM_EGR_UG;
     __HAL_TIM_CLEAR_FLAG(&htim8, TIM_FLAG_UPDATE);
 }
@@ -70,8 +70,8 @@ void bsp_pwm_start(void)
     __disable_irq();
 
     /*
-     * Enable only CH1..CH3 output pins. CH4 stays with CC4E = 0; its OC4REF
-     * still drives TRGO2 for the ADC trigger and PC9 (PWMD) stays a GPIO low.
+     * 只使能 CH1～CH3 的引脚输出。CH4 保持 CC4E=0，它的 OC4REF 仍可通过
+     * TRGO2 触发 ADC，而 PC9（PWMD）作为普通 GPIO 保持低电平。
      */
     TIM8->CCER |= (TIM_CCER_CC1E | TIM_CCER_CC2E | TIM_CCER_CC3E);
     __HAL_TIM_MOE_ENABLE(&htim8);

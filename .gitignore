@@ -1,4 +1,4 @@
-# Keil build outputs
+# Keil 编译产物
 /MDK-ARM/CD_FOC/
 *.o
 *.d
@@ -13,19 +13,19 @@
 *.htm
 *.build_log.htm
 
-# Keil per-user files
+# Keil 每台电脑自己的用户文件
 *.uvguix.*
 *.uvoptx
 /MDK-ARM/.vscode/
 /MDK-ARM/DebugConfig/
 
-# Debugger logs and editor/OS files
+# 调试日志、编辑器和操作系统生成的文件
 *.log
 .vscode/
 .idea/
 Thumbs.db
 desktop.ini
 
-# Local temporary files
+# 本地临时文件
 *.swp
 *~

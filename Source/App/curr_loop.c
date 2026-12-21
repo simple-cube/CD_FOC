@@ -24,8 +24,8 @@ void curr_loop_init(void)
 }
 
 /*
- * Called by the BSP ADC adapter when the injected sequence has finished.
- * First code milestone: copy raw values only. FOC will be added here later.
+ * 由 BSP 的 ADC 适配函数在注入序列转换完成后调用。
+ * 当前阶段只保存原始码值，后续再把 FOC 加在这里。
  */
 static void curr_loop_isr(void)
 {

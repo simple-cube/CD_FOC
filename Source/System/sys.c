@@ -5,7 +5,7 @@
 
 void sys_init(void)
 {
-    /* Low-level MCU setup belongs to the BSP; System only decides the order. */
+    /* 底层 MCU 初始化属于 BSP，System 只决定装配顺序。 */
     bsp_mcu_init();
     app_init();
 }

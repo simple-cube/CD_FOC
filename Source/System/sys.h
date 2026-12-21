@@ -4,4 +4,4 @@
 void sys_init(void);
 void sys_run(void);
 
-#endif /* SYS_H */
+#endif
