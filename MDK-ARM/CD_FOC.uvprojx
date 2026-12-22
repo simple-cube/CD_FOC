@@ -404,6 +404,11 @@
               <FileType>1</FileType>
               <FilePath>../Source/System/sys.c</FilePath>
             </File>
+            <File>
+              <FileName>sys.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/System/sys.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -418,6 +423,36 @@
               <FileName>curr_loop.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Source/App/curr_loop.c</FilePath>
+            </File>
+            <File>
+              <FileName>drive_sm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/App/drive_sm.c</FilePath>
+            </File>
+            <File>
+              <FileName>fault.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/App/fault.c</FilePath>
+            </File>
+            <File>
+              <FileName>app.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/app.h</FilePath>
+            </File>
+            <File>
+              <FileName>curr_loop.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/curr_loop.h</FilePath>
+            </File>
+            <File>
+              <FileName>drive_sm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/drive_sm.h</FilePath>
+            </File>
+            <File>
+              <FileName>fault.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/fault.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -453,6 +488,41 @@
               <FileName>bsp_tick.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Source/BSP/bsp_tick.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_adc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_adc.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_board.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_board.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_enc_abz.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_enc_abz.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_gpio.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_gpio.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_mcu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_mcu.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_pwm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_pwm.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_tick.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_tick.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -503,6 +573,116 @@
               <FileName>enc_abz.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Source/Drivers/enc_abz.c</FilePath>
+            </File>
+            <File>
+              <FileName>afe.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Drivers/afe.h</FilePath>
+            </File>
+            <File>
+              <FileName>enc_abz.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Drivers/enc_abz.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application/User/MotorCtrl</GroupName>
+          <Files>
+            <File>
+              <FileName>mc_core.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/mc_core.c</FilePath>
+            </File>
+            <File>
+              <FileName>mc_current.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/mc_current.c</FilePath>
+            </File>
+            <File>
+              <FileName>mc_feedback.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/mc_feedback.c</FilePath>
+            </File>
+            <File>
+              <FileName>foc_pi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/foc/foc_pi.c</FilePath>
+            </File>
+            <File>
+              <FileName>foc_svpwm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/foc/foc_svpwm.c</FilePath>
+            </File>
+            <File>
+              <FileName>mprot.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/protect/mprot.c</FilePath>
+            </File>
+            <File>
+              <FileName>mc_types.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/mc_types.h</FilePath>
+            </File>
+            <File>
+              <FileName>mc_core.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/mc_core.h</FilePath>
+            </File>
+            <File>
+              <FileName>mc_internal.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/mc_internal.h</FilePath>
+            </File>
+            <File>
+              <FileName>foc_math.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/foc/foc_math.h</FilePath>
+            </File>
+            <File>
+              <FileName>foc_pi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/foc/foc_pi.h</FilePath>
+            </File>
+            <File>
+              <FileName>foc_svpwm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/foc/foc_svpwm.h</FilePath>
+            </File>
+            <File>
+              <FileName>mprot.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/protect/mprot.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application/User/Config</GroupName>
+          <Files>
+            <File>
+              <FileName>app_cfg.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Config/app_cfg.h</FilePath>
+            </File>
+            <File>
+              <FileName>irq_priority.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Config/irq_priority.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Application/User/Common</GroupName>
+          <Files>
+            <File>
+              <FileName>xsl_math.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Common/xsl_math.h</FilePath>
+            </File>
+            <File>
+              <FileName>xsl_status.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Common/xsl_status.h</FilePath>
             </File>
           </Files>
         </Group>
