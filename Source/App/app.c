@@ -2,6 +2,7 @@
 
 #include "App/curr_loop.h"
 #include "BSP/bsp_adc.h"
+#include "BSP/bsp_cordic.h"
 #include "BSP/bsp_enc_abz.h"
 #include "BSP/bsp_gpio.h"
 #include "BSP/bsp_pwm.h"
@@ -18,6 +19,11 @@ void app_init(void)
     g_app_fault_code = APP_FAULT_NONE;
     curr_loop_init();
     afe_init();
+    if (bsp_cordic_init() == false)
+    {
+        g_app_fault_code = APP_FAULT_CORDIC;
+        return;
+    }
     bsp_pwm_init();
 
     /* U25 的硬件故障锁存要靠 CLR 拉低来清除；此时 PWM 还没启动。 */

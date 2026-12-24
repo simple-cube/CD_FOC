@@ -11,6 +11,7 @@
 #define APP_FAULT_HW_TRIP_RUNTIME     (5U)   /* 运行中 PD2 变高 */
 #define APP_FAULT_AFE_CALIB_TIMEOUT   (6U)   /* 零偏标定等待超时 */
 #define APP_FAULT_AFE_OFFSET_RANGE    (7U)   /* 零偏超出 1.65 V 附近的允许范围 */
+#define APP_FAULT_CORDIC               (8U)   /* CORDIC 配置或上电自检失败 */
 
 void app_init(void);
 void app_loop(void);

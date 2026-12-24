@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32G474xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Source;../Source/BSP/cubemx;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include</IncludePath>
+              <IncludePath>../Source;../Source/Comm/SEGGER_RTT;../Source/BSP/cubemx;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -523,6 +523,16 @@
               <FileName>bsp_tick.h</FileName>
               <FileType>5</FileType>
               <FilePath>../Source/BSP/bsp_tick.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_cordic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/BSP/bsp_cordic.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_cordic.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_cordic.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1001,6 +1011,9 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>Application/User/Comm</GroupName>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
@@ -1019,5 +1032,14 @@
     </components>
     <files/>
   </RTE>
+
+  <LayerInfo>
+    <Layers>
+      <Layer>
+        <LayName>CD_FOC</LayName>
+        <LayPrjMark>1</LayPrjMark>
+      </Layer>
+    </Layers>
+  </LayerInfo>
 
 </Project>

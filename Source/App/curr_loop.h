@@ -18,5 +18,6 @@ extern volatile float g_ic_a;
 extern volatile float g_vbus_v;
 extern volatile float g_theta_m_rad;
 extern volatile float g_theta_e_rad;
+extern volatile uint32_t g_cordic_err_count;
 
 #endif
