@@ -1,6 +1,6 @@
 #include "Drivers/enc_abz.h"
 
-#include "Common/xsl_math.h"
+#include "Common/cd_math.h"
 #include "Config/app_cfg.h"
 
 void enc_abz_decode(uint16_t raw_count, float *theta_m_rad, float *theta_e_rad)
@@ -8,7 +8,7 @@ void enc_abz_decode(uint16_t raw_count, float *theta_m_rad, float *theta_e_rad)
     uint32_t mech_count;
     uint32_t elec_count;
     const float rad_per_count =
-        XSL_TWO_PI_F / (float)APP_ENCODER_COUNTS_PER_REV;
+        CD_TWO_PI_F / (float)APP_ENCODER_COUNTS_PER_REV;
 
     mech_count = (uint32_t)raw_count % APP_ENCODER_COUNTS_PER_REV;
 

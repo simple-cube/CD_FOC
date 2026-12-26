@@ -1,11 +1,11 @@
 #ifndef FOC_MATH_H
 #define FOC_MATH_H
-#include "Common/xsl_math.h"
+#include "Common/cd_math.h"
 #include "math.h"
 static inline void foc_clarke(float ia, float ib, float *i_alpha, float *i_beta)
 {
     *i_alpha = ia;
-    *i_beta = XSL_INV_SQRT3_F * (ia + 2.0f * ib);
+    *i_beta = CD_INV_SQRT3_F * (ia + 2.0f * ib);
 }
 static inline void foc_park(float i_alpha, float i_beta, float sin_theta, float cos_theta, float *i_d, float *i_q)
 {

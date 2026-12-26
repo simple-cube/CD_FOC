@@ -1,6 +1,6 @@
 #include "BSP/bsp_cordic.h"
 
-#include "Common/xsl_math.h"
+#include "Common/cd_math.h"
 #include "cordic.h"
 
 static bool s_is_ready = false;
@@ -28,7 +28,7 @@ bool bsp_cordic_init(void)
     s_is_ready = true;
 
     /* 用 60° 做上电自检，防止输出顺序、缩放或符号配错却没人发现。 */
-    if (bsp_cordic_sincos(XSL_PI_F / 3.0f, &sin_theta, &cos_theta) == false)
+    if (bsp_cordic_sincos(CD_PI_F / 3.0f, &sin_theta, &cos_theta) == false)
     {
         s_is_ready = false;
         return false;
@@ -52,33 +52,33 @@ bool bsp_cordic_sincos(float theta_rad, float *sin_theta, float *cos_theta)
     {
         return false;
     }
-    if (!(theta_rad >= -XSL_TWO_PI_F) || !(theta_rad <= XSL_TWO_PI_F))
+    if (!(theta_rad >= -CD_TWO_PI_F) || !(theta_rad <= CD_TWO_PI_F))
     {
         return false;
     }
 
     /* 硬件三角函数的角度映射以 π 为 1.0，先把输入折到 [-π, π)。 */
     angle_wrapped = theta_rad;
-    if (angle_wrapped >= XSL_PI_F)
+    if (angle_wrapped >= CD_PI_F)
     {
-        angle_wrapped -= XSL_TWO_PI_F;
+        angle_wrapped -= CD_TWO_PI_F;
     }
-    else if (angle_wrapped < -XSL_PI_F)
+    else if (angle_wrapped < -CD_PI_F)
     {
-        angle_wrapped += XSL_TWO_PI_F;
+        angle_wrapped += CD_TWO_PI_F;
     }
 
     /* 留一点边界余量，避免 float 舍入后得到 +2^31 溢出 int32_t。 */
-    if (angle_wrapped > (XSL_PI_F - 1.0e-5f))
+    if (angle_wrapped > (CD_PI_F - 1.0e-5f))
     {
-        angle_wrapped = XSL_PI_F - 1.0e-5f;
+        angle_wrapped = CD_PI_F - 1.0e-5f;
     }
-    else if (angle_wrapped < -(XSL_PI_F - 1.0e-5f))
+    else if (angle_wrapped < -(CD_PI_F - 1.0e-5f))
     {
-        angle_wrapped = -(XSL_PI_F - 1.0e-5f);
+        angle_wrapped = -(CD_PI_F - 1.0e-5f);
     }
 
-    angle_raw = (int32_t)(angle_wrapped * (2147483648.0f / XSL_PI_F));
+    angle_raw = (int32_t)(angle_wrapped * (2147483648.0f / CD_PI_F));
     if (HAL_CORDIC_Calculate(&hcordic, &angle_raw, result, 1U, 10U) != HAL_OK)
     {
         return false;

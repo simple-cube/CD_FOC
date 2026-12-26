@@ -534,6 +534,16 @@
               <FileType>5</FileType>
               <FilePath>../Source/BSP/bsp_cordic.h</FilePath>
             </File>
+            <File>
+              <FileName>bsp_enc_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/BSP/bsp_enc_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_enc_spi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_enc_spi.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -569,6 +579,16 @@
               <FileType>1</FileType>
               <FilePath>../Source/BSP/cubemx/stm32g4xx_hal_msp.c</FilePath>
             </File>
+            <File>
+              <FileName>spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/BSP/cubemx/spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>spi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/cubemx/spi.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -593,6 +613,16 @@
               <FileName>enc_abz.h</FileName>
               <FileType>5</FileType>
               <FilePath>../Source/Drivers/enc_abz.h</FilePath>
+            </File>
+            <File>
+              <FileName>enc_vce2755.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/Drivers/enc_vce2755.c</FilePath>
+            </File>
+            <File>
+              <FileName>enc_vce2755.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/Drivers/enc_vce2755.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -685,14 +715,14 @@
           <GroupName>Application/User/Common</GroupName>
           <Files>
             <File>
-              <FileName>xsl_math.h</FileName>
+              <FileName>cd_math.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Source/Common/xsl_math.h</FilePath>
+              <FilePath>../Source/Common/cd_math.h</FilePath>
             </File>
             <File>
-              <FileName>xsl_status.h</FileName>
+              <FileName>cd_status.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Source/Common/xsl_status.h</FilePath>
+              <FilePath>../Source/Common/cd_status.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -997,6 +1027,16 @@
               <FileName>stm32g4xx_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32g4xx_hal_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32g4xx_hal_spi_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi_ex.c</FilePath>
             </File>
           </Files>
         </Group>

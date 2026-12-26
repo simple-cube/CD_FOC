@@ -34,5 +34,5 @@
 #define APP_MOTOR_POLE_PAIRS            (7U)
 #define APP_ENCODER_DIR                 (+1)     /* +1 或 -1；实测转向后再确定 */
 
-#define APP_OPENLOOP_TEST               1       /* 开环测试标志 */
+#define APP_OPENLOOP_TEST               0       /* 开环测试标志 */
 #endif

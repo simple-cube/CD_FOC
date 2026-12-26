@@ -13,8 +13,8 @@ void foc_svpwm(float v_alpha, float v_beta, float vbus_v, float duty[3])
 
     // 反克拉克变换
     v_a = v_alpha;
-    v_b = -0.5f * v_alpha + XSL_SQRT3_2_F * v_beta;
-    v_c = -0.5f * v_alpha - XSL_SQRT3_2_F * v_beta;
+    v_b = -0.5f * v_alpha + CD_SQRT3_2_F * v_beta;
+    v_c = -0.5f * v_alpha - CD_SQRT3_2_F * v_beta;
 
     // 找到最大值和最小值
     v_max = fmaxf(fmaxf(v_a, v_b), v_c);
@@ -24,7 +24,7 @@ void foc_svpwm(float v_alpha, float v_beta, float vbus_v, float duty[3])
     v_offset = 0.5f * (v_max + v_min);
 
     // 注入零序分量
-    duty[0] = xsl_clampf((v_a - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // A相占空比
-    duty[1] = xsl_clampf((v_b - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // B相占空比
-    duty[2] = xsl_clampf((v_c - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // C相占空比
+    duty[0] = cd_clampf((v_a - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // A相占空比
+    duty[1] = cd_clampf((v_b - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // B相占空比
+    duty[2] = cd_clampf((v_c - v_offset) / vbus_v + 0.5f, 0.0f, 1.0f); // C相占空比
 }

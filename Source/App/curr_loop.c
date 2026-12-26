@@ -9,6 +9,7 @@
 #include "MotorCtrl/foc/foc_math.h"
 #include "Config/app_cfg.h"
 #include "BSP/bsp_pwm.h"
+#include "Drivers/enc_vce2755.h"
 volatile uint32_t g_loop_isr_count = 0U;
 volatile uint16_t g_adc_ia_raw = 0U;
 volatile uint16_t g_adc_ib_raw = 0U;
@@ -23,6 +24,12 @@ volatile float g_theta_m_rad = 0.0f;
 volatile float g_theta_e_rad = 0.0f;
 volatile uint32_t g_cordic_err_count = 0U;
 
+volatile uint32_t g_vce_raw18 = 0;
+volatile float    g_vce_theta_m_rad = 0;
+volatile float    g_vce_theta_e_rad = 0;
+volatile uint8_t  g_vce_spi_ok = 0;
+volatile uint8_t  g_vce_smf = 0;
+enc_vce2755_sample_t sample;
 volatile float duty_abc[3] = {0.5f, 0.5f, 0.5f};
 
 static void curr_loop_isr(void);
@@ -86,10 +93,24 @@ static void curr_loop_isr(void)
     g_theta_e_rad = theta_e_rad;
     g_loop_isr_count++;
 
+if ((g_loop_isr_count % 1000U) == 0U)
+{
+    if (enc_vce2755_read(&sample) == true)
+    {
+        g_vce_spi_ok = 1U;
+        g_vce_raw18 = sample.raw18;
+        g_vce_smf = sample.smf;
+        enc_vce2755_raw_to_angles(sample.raw18,0U,&g_vce_theta_m_rad,&g_vce_theta_e_rad);
+    }
+    else
+    {
+        g_vce_spi_ok = 0U;
+    }
+}
 #if APP_OPENLOOP_TEST
     static float omega_ref = 0.0f;
-    const float omega_step = 40.0f * 0.00005f;
-    const float omega_target = 180.0f;
+    const float omega_step = 60.0f * 0.00005f;
+    const float omega_target = 150.0f;
 
     if (omega_ref < omega_target)
     {
@@ -101,9 +122,9 @@ static void curr_loop_isr(void)
 
 void VF_OPEN_LOOP_TEST(float omega_ref)
 {
-    const float U_start = 1.2f; // 起始电压幅值
-    const float k = 0.0075f; // VF 比例系数：电压 / 电角速度
-    const float U_max = g_vbus_v/XSL_SQRT3_F; // 最大电压幅值
+    const float U_start = 0.8f; // 起始电压幅值
+    const float k = 0.0016f; // VF 比例系数：电压 / 电角速度
+    const float U_max = g_vbus_v/CD_SQRT3_F; // 最大电压幅值
     static float theta_e = 0.0f; // 电角度
     float U = U_start+k*omega_ref;
     float v_alpha = 0.0f;
@@ -114,13 +135,13 @@ void VF_OPEN_LOOP_TEST(float omega_ref)
     if(U < 0.0f)U = 0.0f;
   
     theta_e += omega_ref * 0.00005f; // 50us 采样周期
-    if (theta_e > XSL_TWO_PI_F)
+    if (theta_e > CD_TWO_PI_F)
     {
-        theta_e -= XSL_TWO_PI_F;
+        theta_e -= CD_TWO_PI_F;
     }
     else if (theta_e < 0.0f)
     {
-        theta_e += XSL_TWO_PI_F;
+        theta_e += CD_TWO_PI_F;
     }
     float sin_theta, cos_theta;
     if (bsp_cordic_sincos(theta_e, &sin_theta, &cos_theta) == false)
@@ -138,20 +159,20 @@ void VF_OPEN_LOOP_TEST(float omega_ref,float *U,float *theta_e)
 {
     const float U_start = 0.3f; // 起始电压幅值
     const float k = 0.0025f; // VF 比例系数：电压 / 电角速度
-    const float U_max = g_vbus_v/XSL_SQRT3_F; // 最大电压幅值
+    const float U_max = g_vbus_v/CD_SQRT3_F; // 最大电压幅值
     *U = U_start+k*omega_ref;
 
     if (*U > U_max)*U = U_max;
     if(*U < 0.0f)*U = 0.0f;
   
     *theta_e += omega_ref * 0.00005f; // 50us 采样周期
-    if (*theta_e > XSL_TWO_PI_F)
+    if (*theta_e > CD_TWO_PI_F)
     {
-        *theta_e -= XSL_TWO_PI_F;
+        *theta_e -= CD_TWO_PI_F;
     }
     else if (*theta_e < 0.0f)
     {
-        *theta_e += XSL_TWO_PI_F;
+        *theta_e += CD_TWO_PI_F;
     }
 }
     static float U;

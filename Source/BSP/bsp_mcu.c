@@ -4,6 +4,7 @@
 #include "adc.h"
 #include "cordic.h"
 #include "gpio.h"
+#include "spi.h"
 #include "tim.h"
 
 static void SystemClock_Config(void);
@@ -17,6 +18,7 @@ void bsp_mcu_init(void)
     MX_ADC2_Init();
     MX_TIM3_Init();
     MX_CORDIC_Init();
+    MX_SPI1_Init();
 }
 
 static void SystemClock_Config(void)
