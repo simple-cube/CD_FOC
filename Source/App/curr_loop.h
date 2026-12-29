@@ -23,5 +23,8 @@ extern volatile uint32_t g_encoder_zero_raw;
 extern volatile uint32_t g_encoder_raw;
 extern volatile uint8_t g_encoder_ok;
 extern volatile uint8_t g_encoder_weak_field;
+extern volatile float g_speed_e_rad_s;
+extern volatile float g_speed_m_rad_s;
+extern volatile float g_speed_rpm;
 
 #endif

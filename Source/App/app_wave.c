@@ -1,9 +1,9 @@
 #include "App/app_wave.h"
 
 #include "App/app.h"
+#include "App/curr_loop.h"
 #include "BSP/bsp_debug_uart.h"
 #include "BSP/bsp_tick.h"
-#include "MotorCtrl/mc_core.h"
 
 #include <stdio.h>
 
@@ -11,48 +11,46 @@
 
 static uint32_t s_last_tick_ms = 0U;
 
-/* 在另一个 .c 中定义，仅用于读取给定和反馈；不在中断里发送。 */
-extern mc_t g_mc;
-
-/* 把浮点电流换算成整数毫安再格式化，避免启用 printf 浮点库。 */
+/* 把浮点数换算成整数千分位再格式化，避免启用 printf 浮点库。 */
 static void app_wave_format_milli(char *text,
                                   size_t text_size,
-                                  float value_a)
+                                  float value)
 {
-    int32_t milli_a;
+    int32_t milli;
 
-    if ((!(value_a > -100.0f)) || (!(value_a < 100.0f)))
+    if ((!(value > -100000.0f)) || (!(value < 100000.0f)))
     {
-        value_a = 0.0f;
+        value = 0.0f;
     }
 
-    milli_a = (int32_t)(value_a * 1000.0f
-                        + ((value_a >= 0.0f) ? 0.5f : -0.5f));
+    milli = (int32_t)(value * 1000.0f
+                      + ((value >= 0.0f) ? 0.5f : -0.5f));
 
-    if (milli_a < 0)
+    if (milli < 0)
     {
         (void)snprintf(text,
                        text_size,
                        "-%d.%03d",
-                       (int)((-milli_a) / 1000),
-                       (int)((-milli_a) % 1000));
+                       (int)((-milli) / 1000),
+                       (int)((-milli) % 1000));
     }
     else
     {
         (void)snprintf(text,
                        text_size,
                        "%d.%03d",
-                       (int)(milli_a / 1000),
-                       (int)(milli_a % 1000));
+                       (int)(milli / 1000),
+                       (int)(milli % 1000));
     }
 }
 
 void app_wave_task(void)
 {
     uint32_t now_ms;
-    char iq_ref_text[16];
-    char iq_text[16];
-    char line[40];
+    char speed_e_text[16];
+    char speed_m_text[16];
+    char speed_rpm_text[16];
+    char line[64];
     int length;
 
     if (g_app_init_ok == 0U)
@@ -67,15 +65,17 @@ void app_wave_task(void)
     }
     s_last_tick_ms = now_ms;
 
-    app_wave_format_milli(iq_ref_text, sizeof(iq_ref_text), g_mc.iq_ref_a);
-    app_wave_format_milli(iq_text, sizeof(iq_text), g_mc.iq_a);
+    app_wave_format_milli(speed_e_text, sizeof(speed_e_text), g_speed_e_rad_s);
+    app_wave_format_milli(speed_m_text, sizeof(speed_m_text), g_speed_m_rad_s);
+    app_wave_format_milli(speed_rpm_text, sizeof(speed_rpm_text), g_speed_rpm);
 
     /* VOFA+ FireWater：一行一帧，逗号分通道，换行结束。 */
     length = snprintf(line,
                       sizeof(line),
-                      "%s,%s\r\n",
-                      iq_ref_text,
-                      iq_text);
+                      "%s,%s,%s\r\n",
+                      speed_e_text,
+                      speed_m_text,
+                      speed_rpm_text);
 
     if ((length > 0) && ((unsigned int)length < (unsigned int)sizeof(line)))
     {

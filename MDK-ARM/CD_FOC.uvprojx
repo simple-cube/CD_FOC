@@ -714,6 +714,16 @@
               <FileType>5</FileType>
               <FilePath>../Source/MotorCtrl/protect/mprot.h</FilePath>
             </File>
+            <File>
+              <FileName>obs_pll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/MotorCtrl/observer/obs_pll.c</FilePath>
+            </File>
+            <File>
+              <FileName>obs_pll.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/MotorCtrl/observer/obs_pll.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -8,8 +8,8 @@ typedef struct {
     uint8_t mode;              // MC_MODE_DISABLED / MC_MODE_CURRENT
     foc_pi_t pi_d;             // d 轴 PI 实例
     foc_pi_t pi_q;             // q 轴 PI 实例
-    float id_ref_a;
-    float iq_ref_a;
+    float id_ref_a;            // d轴电流给定参考
+    float iq_ref_a;            // q轴电流给定参考
     float i_alpha_a;           // Clarke 反馈
     float i_beta_a;
     float id_a;                // Park 反馈
@@ -18,8 +18,8 @@ typedef struct {
     float vq_v;                // q 轴 PI 输出
     float v_alpha_v;           // 反 Park 后的静止轴电压
     float v_beta_v;
-    uint8_t fault_flags;
-    uint8_t is_initialized;
+    uint8_t fault_flags;       //错误标志
+    uint8_t is_initialized;    //初始化标志
 } mc_t;
 
 

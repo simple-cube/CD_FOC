@@ -8,6 +8,7 @@
 #include "BSP/bsp_pwm.h"
 #include "Drivers/enc.h"
 #include "MotorCtrl/mc_core.h"
+#include "MotorCtrl/observer/obs_pll.h"
 
 volatile uint32_t g_loop_isr_count = 0U;
 volatile uint16_t g_adc_ia_raw = 0U;
@@ -26,6 +27,16 @@ volatile uint32_t g_encoder_zero_raw = 0U;
 volatile uint32_t g_encoder_raw = 0U;
 volatile uint8_t  g_encoder_ok = 0U;
 volatile uint8_t  g_encoder_weak_field = 0U;
+
+obs_pll_t g_pll;
+
+volatile float g_speed_e_rad_s = 0.0f;   /* 电角速度 */
+volatile float g_speed_m_rad_s = 0.0f;   /* 机械角速度 */
+volatile float g_speed_rpm = 0.0f;       /* 机械转速 */
+
+uint8_t g_pll_ok = 0U;
+static uint8_t s_pll_started = 0U;
+
 enc_sample_t sample;
 
 volatile float duty_abc[3] = {0.5f, 0.5f, 0.5f};
@@ -68,6 +79,12 @@ void curr_loop_init(void)
     g_encoder_raw = 0U;
     g_encoder_ok = 0U;
     g_encoder_weak_field = 0U;
+
+    g_pll_ok = obs_pll_init(&g_pll, 1000.0f, 0.00005f) ? 1U : 0U;
+    s_pll_started = 0U;
+    g_speed_e_rad_s = 0.0f;
+    g_speed_m_rad_s = 0.0f;
+    g_speed_rpm = 0.0f;
 }
 /**
  * @brief 启动电流环
@@ -135,7 +152,24 @@ static void curr_loop_isr(void)
         g_encoder_ok = 0U;
         sin_theta = 0.0f;
         cos_theta = 1.0f;
-        /* 这一版先只做 VF 验证；正式电流环时这里必须走故障停机 */
+    }
+
+    if (g_encoder_ok != 0U) 
+    {
+        if (s_pll_started == 0U)
+        {
+            /* 第一次有效角度：直接对齐，避免从 0° 慢慢锁 */
+            obs_pll_reset(&g_pll, g_theta_e_rad);
+            s_pll_started = 1U;
+        }
+        else
+        {
+            obs_pll_update(&g_pll, g_theta_e_rad);
+        }
+
+        g_speed_e_rad_s = g_pll.vel_rad_s;
+        g_speed_m_rad_s = g_speed_e_rad_s / APP_MOTOR_POLE_PAIRS;
+        g_speed_rpm = g_speed_m_rad_s * 60.0f / CD_TWO_PI_F;
     }
 
 #if APP_OPENLOOP_TEST
