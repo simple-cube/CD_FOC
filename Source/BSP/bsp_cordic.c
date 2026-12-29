@@ -89,3 +89,22 @@ bool bsp_cordic_sincos(float theta_rad, float *sin_theta, float *cos_theta)
     *sin_theta = (float)result[1] / 2147483648.0f;
     return true;
 }
+
+/*
+ * Common 层声明的 sin/cos 接口，由 BSP 用硬件 CORDIC 实现。
+ * MotorCtrl 只 include cd_math.h；真正依赖 HAL/CORDIC 的代码仍留在 BSP。
+ */
+void cd_sincosf(float angle_rad, float *sin_value, float *cos_value)
+{
+    if ((sin_value == 0) || (cos_value == 0))
+    {
+        return;
+    }
+
+    if (bsp_cordic_sincos(angle_rad, sin_value, cos_value) == false)
+    {
+        /* 保持与旧电流环故障兜底一致：异常时给出零角度。 */
+        *sin_value = 0.0f;
+        *cos_value = 1.0f;
+    }
+}

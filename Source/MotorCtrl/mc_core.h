@@ -2,6 +2,7 @@
 #define MC_CORE_H
 #include "MotorCtrl/mc_types.h"
 #include "MotorCtrl/foc/foc_pi.h"
+#include "MotorCtrl/observer/obs_pll.h"
 
 typedef struct {
     mc_params_t params;        // 拷贝一份参数
@@ -20,6 +21,15 @@ typedef struct {
     float v_beta_v;
     uint8_t fault_flags;       //错误标志
     uint8_t is_initialized;    //初始化标志
+    obs_pll_t pll;             // 机械角跟踪 PLL
+    uint8_t is_enc_m_init;     // 首个有效编码器读数是否已对齐
+    uint16_t enc_m_err_cnt;    // 编码器连续无效/异常计数
+    float vbus_v;              // 本拍母线电压 [V]
+    float theta_m_raw_rad;     // 原始机械角（未减零点/加方向）
+    float theta_m_rad;         // 机械角，已减零点并应用方向
+    float theta_e_rad;         // 电角度 [rad]
+    float omega_e_rad_s;       // 电角速度 [rad/s]
+    int32_t turns_m;           // 机械圈数
 } mc_t;
 
 

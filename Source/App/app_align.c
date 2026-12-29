@@ -243,7 +243,7 @@ finish:
     {
         *zero_raw_out = zero_raw;
         g_app_align_zero_raw = zero_raw;
-        g_encoder_zero_raw = zero_raw;
+        curr_loop_set_encoder_zero_raw(zero_raw);
     }
     g_app_align_result = (uint8_t)result;
     return result;

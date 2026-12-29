@@ -6,6 +6,15 @@ void mc_init(mc_t *self, const mc_params_t *params)
 {
     self->params = *params;
     self->mode = MC_MODE_DISABLED;
+    self->is_initialized = 0U;
+    self->vbus_v = 0.0f;
+    self->theta_m_raw_rad = 0.0f;
+    self->theta_m_rad = 0.0f;
+    self->theta_e_rad = 0.0f;
+    self->omega_e_rad_s = 0.0f;
+    self->turns_m = 0;
+    self->is_enc_m_init = 0U;
+    self->enc_m_err_cnt = 0U;
     foc_pi_init(&self->pi_d, params->kp_i, params->ki_i, -params->mod_max * params->vbus_min_v / CD_SQRT3_F, params->mod_max * params->vbus_max_v / CD_SQRT3_F);
     foc_pi_init(&self->pi_q, params->kp_i, params->ki_i, -params->mod_max * params->vbus_min_v / CD_SQRT3_F, params->mod_max * params->vbus_max_v / CD_SQRT3_F);
     self->id_ref_a = 0.0f;
@@ -19,13 +28,18 @@ void mc_init(mc_t *self, const mc_params_t *params)
     self->v_alpha_v = 0.0f;
     self->v_beta_v = 0.0f;
     self->fault_flags = MC_FAULT_NONE;
-    self->is_initialized = 1;
     self->pi_d.ts_s = params->ts_s;
     self->pi_q.ts_s = params->ts_s;
     foc_pi_set_kaw(&self->pi_d, params->kaw_i);
     foc_pi_set_kaw(&self->pi_q, params->kaw_i);
     foc_pi_reset(&self->pi_d);
     foc_pi_reset(&self->pi_q);
+
+    if (obs_pll_init(&self->pll, params->pll_bw_rad_s, params->ts_s) == false)
+    {
+        return;
+    }
+    self->is_initialized = 1U;
 }
 
 
@@ -63,6 +77,9 @@ void mc_disable(mc_t *self)
 
 void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
 {
+    float i_abc[3];
+    uint32_t feedback_faults = 0U;
+
     if (out == 0)
     {
         return;
@@ -78,6 +95,16 @@ void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
         return;
     }
 
+    /* 参考工程顺序：相电流反馈 → 编码器/PLL → 按模式执行电流控制。 */
+    (void)mc_fb_phase_current(self, in, i_abc, &feedback_faults);
+    mc_fb_encoder_m(self, in);
+
+    if ((in->is_enc_m_weak_field != false)
+        || (self->enc_m_err_cnt >= MC_ENC_ERR_LIMIT))
+    {
+        self->fault_flags |= MC_FAULT_INVALID_INPUT;
+    }
+
     out->fault_flags = self->fault_flags;
 
     /* 故障或未使能时不重新检查去清故障，直接返回 50% */
@@ -85,8 +112,19 @@ void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
     {
         return;
     }
+    if (self->fault_flags != MC_FAULT_NONE)
+    {
+        mc_disable(self);
+        out->fault_flags = self->fault_flags;
+        return;
+    }
+
     /* 检查输入数据是否异常 */
-    self->fault_flags = mprot_check_input(in, &self->params);
+    self->fault_flags = mprot_check_input(in, &self->params) | feedback_faults;
+    if (self->is_enc_m_init == 0U)
+    {
+        self->fault_flags |= MC_FAULT_INVALID_INPUT;
+    }
 
     if (self->fault_flags != MC_FAULT_NONE)
     {
@@ -98,23 +136,8 @@ void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
         return;
     }
 
-    /* 更新 Clarke/Park 反馈 ，输出id、iq*/
-    mc_feedback_update(self, in);     
-
-    /* 根据模式执行控制 */
-    switch (self->mode)
-    {
-        case MC_MODE_CURRENT:
-            mc_current_control(self, in, out);   //PI + 电压圆 + 反 Park + SVPWM
-            break;
-
-        case MC_MODE_DISABLED:
-        default:
-            out->duty_abc_a[0] = 0.5f;
-            out->duty_abc_a[1] = 0.5f;
-            out->duty_abc_a[2] = 0.5f;
-            break;
-    }
+    /* mc_current_control 内部完成 Clarke/Park、PI、电压圆、反 Park、SVPWM。 */
+    mc_current_control(self, i_abc, out);
 
     out->fault_flags = self->fault_flags;
 }

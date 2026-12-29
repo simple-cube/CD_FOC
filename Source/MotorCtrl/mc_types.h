@@ -1,5 +1,6 @@
 #ifndef MC_TYPES_H
 #define MC_TYPES_H
+#include <stdbool.h>
 #include <stdint.h>
 /*错误码*/
 #define MC_FAULT_NONE            0
@@ -13,11 +14,12 @@
 typedef struct{
     float i_abc_a[3];
     float vbus_v;
-    float sin_theta;
-    float cos_theta;
-    uint8_t encoder_ok;
-    uint8_t encoder_weak_field;   
-} mc_input_t;         //输入：三相电流、母线电压、角度正弦余弦
+    uint32_t enc_m_raw;
+    uint8_t enc_m_bits;
+    bool is_enc_m_ok;
+    bool is_enc_m_weak_field;
+    float enc_age_s;      // 读数距本拍的时间 [s]
+} mc_input_t;         // 输入：三相电流、母线电压、电机侧编码器原始读数
 
 typedef struct{
     float duty_abc_a[3];
@@ -34,6 +36,10 @@ typedef struct{
     float i_trip_a;   //过流保护阈值，单位 A
     float vbus_min_v; //欠压保护阈值，单位 V
     float vbus_max_v; //过压保护阈值，单位 V
+    float pll_bw_rad_s;  // 编码器 PLL 带宽 ωn [rad/s]
+    float enc_m_dir;      // 编码器方向：+1 或 -1
+    uint32_t enc_m_zero_raw; // 电角度零位对应的编码器原始值
+    uint8_t pole_pairs;  // 电机极对数
 } mc_params_t;
 
 #endif /* MC_TYPES_H */

@@ -6,7 +6,6 @@ uint8_t mprot_check_input(const mc_input_t *in,
 {
     uint8_t faults = MC_FAULT_NONE;
     uint32_t k;
-    float trig_norm;
 
     if ((in == 0) || (params == 0))
     {
@@ -37,28 +36,11 @@ uint8_t mprot_check_input(const mc_input_t *in,
         }
     }
 
-    /* sin/cos：先查非法数，再查 sin²+cos² 是否接近 1 */
-    if ((isfinite(in->sin_theta) == 0)
-        || (isfinite(in->cos_theta) == 0))
+    /* sin/cos 由 Common 层根据 theta_e_rad 计算，不再从输入传入。 */
+    if (in->is_enc_m_weak_field != false)
     {
         faults |= MC_FAULT_INVALID_INPUT;
     }
-    else
-    {
-        trig_norm = in->sin_theta * in->sin_theta
-                  + in->cos_theta * in->cos_theta;
-
-        if ((isfinite(trig_norm) == 0)
-            || (fabsf(trig_norm - 1.0f) > 0.05f))
-        {
-            faults |= MC_FAULT_INVALID_INPUT;
-        }
-    }
-
-    if ((in->encoder_ok == 0U) || (in->encoder_weak_field != 0U))
-{
-    faults |= MC_FAULT_INVALID_INPUT;   // 或以后单独定义编码器故障位
-}
 
     return faults;
 }
