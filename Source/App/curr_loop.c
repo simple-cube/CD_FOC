@@ -149,7 +149,7 @@ static void curr_loop_isr(void)
     mc_in.is_enc_m_weak_field = (g_encoder_weak_field != 0U);
     mc_in.enc_age_s = 0.0f;
 
-    /* 参考工程顺序：相电流 → 编码器/PLL → 电流控制。 */
+    /* 工程顺序：相电流 → 编码器/PLL → 电流控制。 */
     mc_step(&g_mc, &mc_in, &mc_out);
 
     g_theta_m_rad = g_mc.theta_m_rad;
