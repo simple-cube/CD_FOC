@@ -32,7 +32,23 @@
 #define APP_ENCODER_LINES               (1024U)
 #define APP_ENCODER_COUNTS_PER_REV      (APP_ENCODER_LINES * 4U)
 #define APP_MOTOR_POLE_PAIRS            (7U)
-#define APP_ENCODER_DIR                 (+1)     /* +1 或 -1；实测转向后再确定 */
+#define APP_ENCODER_DIR                 (-1)     /* +1 或 -1；实测转向后再确定 */
+#define APP_ENCODER_ZERO_RAW            (199976UL)    /* 电角度零位，标定成功后填入这里 */
 
 #define APP_OPENLOOP_TEST               0       /* 开环测试标志 */
+
+/*
+ * 编码器零位标定测试开关。
+ * 置 1 前必须把 APP_OPENLOOP_TEST 改成 0；标定成功结果存于 g_encoder_zero_raw。
+ */
+#define APP_ENCODER_ALIGN_TEST          0
+#define APP_ALIGN_VD_V                  (0.5f)   /* 对齐用 d 轴电压，先小后大 */
+#define APP_ALIGN_SETTLE_MS             (1500U)   /* 给转子吸合的时间 */
+#define APP_ALIGN_TIMEOUT_MS            (5000U)  /* 整个标定最长等待时间 */
+#define APP_ALIGN_CURRENT_LIMIT_A       (1.5f)   /* 标定过程相电流软件保护 */
+#define APP_ALIGN_VBUS_MIN_V            (10.0f)  /* 母线低于此值不标定 */
+
+#if (APP_ENCODER_ALIGN_TEST != 0) && (APP_OPENLOOP_TEST != 0)
+#error "APP_ENCODER_ALIGN_TEST and APP_OPENLOOP_TEST cannot both be enabled"
+#endif
 #endif

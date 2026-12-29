@@ -54,7 +54,7 @@
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
-          <BrowseInformation>1</BrowseInformation>
+          <BrowseInformation>0</BrowseInformation>
           <ListingPath></ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
@@ -207,7 +207,7 @@
             <Ro2Chk>0</Ro2Chk>
             <Ro3Chk>0</Ro3Chk>
             <Ir1Chk>1</Ir1Chk>
-            <Ir2Chk>1</Ir2Chk>
+            <Ir2Chk>0</Ir2Chk>
             <Ra1Chk>0</Ra1Chk>
             <Ra2Chk>0</Ra2Chk>
             <Ra3Chk>0</Ra3Chk>
@@ -454,6 +454,26 @@
               <FileType>5</FileType>
               <FilePath>../Source/App/fault.h</FilePath>
             </File>
+            <File>
+              <FileName>app_align.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/App/app_align.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_align.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/app_align.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_wave.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/App/app_wave.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_wave.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/App/app_wave.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -475,11 +495,6 @@
               <FilePath>../Source/BSP/bsp_adc.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_enc_abz.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Source/BSP/bsp_enc_abz.c</FilePath>
-            </File>
-            <File>
               <FileName>bsp_gpio.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Source/BSP/bsp_gpio.c</FilePath>
@@ -498,11 +513,6 @@
               <FileName>bsp_board.h</FileName>
               <FileType>5</FileType>
               <FilePath>../Source/BSP/bsp_board.h</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_enc_abz.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../Source/BSP/bsp_enc_abz.h</FilePath>
             </File>
             <File>
               <FileName>bsp_gpio.h</FileName>
@@ -543,6 +553,16 @@
               <FileName>bsp_enc_spi.h</FileName>
               <FileType>5</FileType>
               <FilePath>../Source/BSP/bsp_enc_spi.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_debug_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/BSP/bsp_debug_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_debug_uart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/bsp_debug_uart.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -589,6 +609,16 @@
               <FileType>5</FileType>
               <FilePath>../Source/BSP/cubemx/spi.h</FilePath>
             </File>
+            <File>
+              <FileName>usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Source/BSP/cubemx/usart.c</FilePath>
+            </File>
+            <File>
+              <FileName>usart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>../Source/BSP/cubemx/usart.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -600,29 +630,19 @@
               <FilePath>../Source/Drivers/afe.c</FilePath>
             </File>
             <File>
-              <FileName>enc_abz.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Source/Drivers/enc_abz.c</FilePath>
-            </File>
-            <File>
               <FileName>afe.h</FileName>
               <FileType>5</FileType>
               <FilePath>../Source/Drivers/afe.h</FilePath>
             </File>
             <File>
-              <FileName>enc_abz.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>../Source/Drivers/enc_abz.h</FilePath>
-            </File>
-            <File>
-              <FileName>enc_vce2755.c</FileName>
+              <FileName>enc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../Source/Drivers/enc_vce2755.c</FilePath>
+              <FilePath>../Source/Drivers/enc.c</FilePath>
             </File>
             <File>
-              <FileName>enc_vce2755.h</FileName>
+              <FileName>enc.h</FileName>
               <FileType>5</FileType>
-              <FilePath>../Source/Drivers/enc_vce2755.h</FilePath>
+              <FilePath>../Source/Drivers/enc.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1037,6 +1057,16 @@
               <FileName>stm32g4xx_hal_spi_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32g4xx_hal_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32g4xx_hal_uart_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c</FilePath>
             </File>
           </Files>
         </Group>

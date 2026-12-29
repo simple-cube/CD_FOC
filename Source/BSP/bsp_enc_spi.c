@@ -14,7 +14,7 @@ bool bsp_enc_spi_transfer(const uint8_t *tx_data,
         return false;
     }
 
-    /* VCE2755 的 CS 低有效；由软件片选，SPI1 已是 Mode 3、8 位、MSB。 */
+    /* 编码器 CS 低有效；由软件片选，SPI1 已是 Mode 3、8 位、MSB。 */
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);
     status = HAL_SPI_TransmitReceive(&hspi1,
                                      (uint8_t *)tx_data,

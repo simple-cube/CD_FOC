@@ -1,6 +1,11 @@
 #include "MotorCtrl/mc_internal.h"
 #include "MotorCtrl/foc/foc_math.h"
-
+/**
+ * @brief 输入三相电流经clarke和park变换输出id、iq
+ * 
+ * @param self 
+ * @param in 
+ */
 void mc_feedback_update(mc_t *self, const mc_input_t *in)
 {
     /* Clarke 变换 */

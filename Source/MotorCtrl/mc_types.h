@@ -15,12 +15,14 @@ typedef struct{
     float vbus_v;
     float sin_theta;
     float cos_theta;
-} mc_input_t;
+    uint8_t encoder_ok;
+    uint8_t encoder_weak_field;   
+} mc_input_t;         //输入：三相电流、母线电压、角度正弦余弦
 
 typedef struct{
     float duty_abc_a[3];
     uint8_t fault_flags;
-} mc_output_t;
+} mc_output_t;        //输出：三相占空比和故障标志
 
 typedef struct{
     float ts_s;       //采样周期，单位 s

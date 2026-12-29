@@ -16,5 +16,6 @@ float foc_pi_update(foc_pi_t *pi, float error);
 void foc_pi_reset(foc_pi_t *pi);
 void foc_pi_limit(foc_pi_t *pi, float output_min, float output_max);
 void foc_pi_set_gains(foc_pi_t *pi, float kp, float ki);
+void foc_pi_set_kaw(foc_pi_t *pi, float kaw);
 
 #endif /* FOC_PI_H */

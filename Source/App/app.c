@@ -1,14 +1,15 @@
 #include "App/app.h"
-
+#include "App/app_align.h"
+#include "App/app_wave.h"
 #include "App/curr_loop.h"
 #include "BSP/bsp_adc.h"
 #include "BSP/bsp_cordic.h"
-#include "BSP/bsp_enc_abz.h"
 #include "BSP/bsp_gpio.h"
 #include "BSP/bsp_pwm.h"
 #include "BSP/bsp_tick.h"
 #include "Config/app_cfg.h"
 #include "Drivers/afe.h"
+#include "MotorCtrl/mc_types.h"
 
 volatile uint8_t g_app_init_ok = 0U;
 volatile uint8_t g_app_fault_code = APP_FAULT_NONE;
@@ -39,12 +40,6 @@ void app_init(void)
     if (bsp_adc_calibrate() == false)
     {
         g_app_fault_code = APP_FAULT_ADC_CALIB;
-        return;
-    }
-
-    if (bsp_enc_abz_start() == false)
-    {
-        g_app_fault_code = APP_FAULT_ENC_START;
         return;
     }
 
@@ -83,6 +78,18 @@ void app_init(void)
     }
 
     g_app_init_ok = 1U;
+#if !APP_OPENLOOP_TEST && !APP_ENCODER_ALIGN_TEST
+    curr_loop_start_current(0.7f);
+#endif
+#if APP_ENCODER_ALIGN_TEST
+    {
+        uint32_t zero_raw = 0U;
+        (void)app_encoder_zero_calibrate(APP_ALIGN_VD_V,
+                                          APP_ALIGN_SETTLE_MS,
+                                          APP_ALIGN_TIMEOUT_MS,
+                                          &zero_raw);
+    }
+#endif
 }
 
 void app_loop(void)
@@ -94,4 +101,14 @@ void app_loop(void)
         bsp_pwm_stop();
         g_app_fault_code = APP_FAULT_HW_TRIP_RUNTIME;
     }
+
+    /* 电流环检测到过流、欠压、编码器或 sin/cos 异常时，立即停掉 PWM。 */
+    if ((g_app_init_ok != 0U) && (g_app_fault_code == APP_FAULT_NONE)
+        && (curr_loop_get_fault_flags() != MC_FAULT_NONE))
+    {
+        bsp_pwm_stop();
+        g_app_fault_code = APP_FAULT_CURRENT_LOOP;
+    }
+
+    app_wave_task();
 }

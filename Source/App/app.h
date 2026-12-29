@@ -12,6 +12,7 @@
 #define APP_FAULT_AFE_CALIB_TIMEOUT   (6U)   /* 零偏标定等待超时 */
 #define APP_FAULT_AFE_OFFSET_RANGE    (7U)   /* 零偏超出 1.65 V 附近的允许范围 */
 #define APP_FAULT_CORDIC               (8U)   /* CORDIC 配置或上电自检失败 */
+#define APP_FAULT_CURRENT_LOOP        (9U)   /* 电流环软件保护已封锁 PWM */
 
 void app_init(void);
 void app_loop(void);

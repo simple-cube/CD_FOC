@@ -19,12 +19,13 @@ typedef struct {
     float v_alpha_v;           // 反 Park 后的静止轴电压
     float v_beta_v;
     uint8_t fault_flags;
+    uint8_t is_initialized;
 } mc_t;
 
 
 void mc_init(mc_t *self, const mc_params_t *params);
-void mc_set_current_ref(mc_t *self, float id_ref_a, float iq_ref_a);
 void mc_enable_current(mc_t *self);
+void mc_set_current_ref(mc_t *self, float id_ref_a, float iq_ref_a);
 void mc_disable(mc_t *self);
 void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out);
 #endif /* MC_CORE_H */

@@ -30,7 +30,7 @@ void foc_pi_init(foc_pi_t *pi, float kp, float ki, float output_min, float outpu
 float foc_pi_update(foc_pi_t *pi, float error)
 {
     float p = pi->kp * error;
-    float u_pre = p + pi->ki * pi->integral;
+    float u_pre = p + pi->integral;
     // 限幅
     float u_sat;
     if(u_pre > pi->output_max)
@@ -68,4 +68,12 @@ void foc_pi_set_gains(foc_pi_t *pi, float kp, float ki)
     pi->kp = kp;
     pi->ki = ki;
     pi->kaw = ki / kp; // 反算抗饱和增益，通常设置为 Ki/Kp
+}
+/**
+ * @brief 修改反算抗饱和增益
+ * 
+ */
+void foc_pi_set_kaw(foc_pi_t *pi, float kaw)
+{
+    pi->kaw = kaw;
 }
