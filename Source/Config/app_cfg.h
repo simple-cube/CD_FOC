@@ -48,6 +48,12 @@
 #define APP_ALIGN_CURRENT_LIMIT_A       (1.5f)   /* 标定过程相电流软件保护 */
 #define APP_ALIGN_VBUS_MIN_V            (10.0f)  /* 母线低于此值不标定 */
 
+#define APP_MODE_CURRENT            1U
+#define APP_MODE_SPEED              2U
+#define APP_WORK_MODE               APP_MODE_SPEED
+#define APP_IQ_REF_A                (0.7f)
+#define APP_SPEED_REF_M_RAD_S       (80.0f)
+
 #if (APP_ENCODER_ALIGN_TEST != 0) && (APP_OPENLOOP_TEST != 0)
 #error "APP_ENCODER_ALIGN_TEST and APP_OPENLOOP_TEST cannot both be enabled"
 #endif

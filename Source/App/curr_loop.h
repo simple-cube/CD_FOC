@@ -5,6 +5,7 @@
 
 void curr_loop_init(void);
 void curr_loop_start_current(float iq_ref_a);
+void curr_loop_start_speed(float speed_ref_m_rad_s);
 uint8_t curr_loop_get_fault_flags(void);
 void curr_loop_set_encoder_zero_raw(uint32_t zero_raw);
 /* 调试采样链时用这些全局变量在调试器 Watch 窗口观察原始值。 */

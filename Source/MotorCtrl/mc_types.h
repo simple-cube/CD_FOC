@@ -8,8 +8,11 @@
 #define MC_FAULT_OVERCURRENT     (1U << 1)   /* 2 */
 #define MC_FAULT_INVALID_INPUT   (1U << 2)   /* 4 */
 /*运行模式*/
-#define MC_MODE_DISABLED   0
-#define MC_MODE_CURRENT    1
+#define MC_MODE_DISABLED    0U
+#define MC_MODE_CURRENT     1U
+#define MC_MODE_SPEED       2U
+#define MC_MODE_POSITION    3U
+#define MC_MODE_MIT         4U
 
 typedef struct{
     float i_abc_a[3];
@@ -40,6 +43,9 @@ typedef struct{
     float enc_m_dir;      // 编码器方向：+1 或 -1
     uint32_t enc_m_zero_raw; // 电角度零位对应的编码器原始值
     uint8_t pole_pairs;  // 电机极对数
+    float spd_kp_a_rad_s;
+    float spd_ki_a_rad_s2;
+    float spd_i_max_a;
 } mc_params_t;
 
 #endif /* MC_TYPES_H */

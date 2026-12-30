@@ -49,7 +49,10 @@ mc_params_t g_mc_params = {
     .pll_bw_rad_s = 1000.0f,  // 编码器PLL带宽，单位 rad/s
     .enc_m_dir = APP_ENCODER_DIR,
     .enc_m_zero_raw = APP_ENCODER_ZERO_RAW,
-    .pole_pairs = APP_MOTOR_POLE_PAIRS
+    .pole_pairs = APP_MOTOR_POLE_PAIRS,
+    .spd_kp_a_rad_s   = 0.04f,
+    .spd_ki_a_rad_s2  = 0.5f,      // 先只 P
+    .spd_i_max_a      = 0.7f,      //pi控制器单次最多输出0.7A
 };
 mc_input_t mc_in;
 mc_output_t mc_out;
@@ -91,6 +94,12 @@ void curr_loop_start_current(float iq_ref_a)
 {
     mc_enable_current(&g_mc);
     mc_set_current_ref(&g_mc, 0.0f, iq_ref_a);
+}
+
+void curr_loop_start_speed(float speed_ref_rad)
+{
+    mc_enable_speed(&g_mc);
+    mc_set_speed_ref(&g_mc,speed_ref_rad);    
 }
 
 uint8_t curr_loop_get_fault_flags(void)
@@ -148,7 +157,14 @@ static void curr_loop_isr(void)
     mc_in.is_enc_m_ok = (g_encoder_ok != 0U);
     mc_in.is_enc_m_weak_field = (g_encoder_weak_field != 0U);
     mc_in.enc_age_s = 0.0f;
+    static uint32_t s_speed_div = 0U;
 
+    s_speed_div++;
+    if (s_speed_div >= 20U)
+    {
+        s_speed_div = 0U;
+        mc_speed_step(&g_mc);
+    }
     /* 工程顺序：相电流 → 编码器/PLL → 电流控制。 */
     mc_step(&g_mc, &mc_in, &mc_out);
 

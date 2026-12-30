@@ -5,53 +5,19 @@
 #include "BSP/bsp_debug_uart.h"
 #include "BSP/bsp_tick.h"
 
-#include <stdio.h>
+#include <string.h>
 
-#define APP_WAVE_PERIOD_MS      (4U)      /* 250 Hz */
+#define APP_WAVE_PERIOD_MS      (1U)      /* 1 kHz，单通道 */
+#define APP_WAVE_FRAME_LEN      (8U)      /* 1 float + JustFloat 帧尾 */
 
 static uint32_t s_last_tick_ms = 0U;
-
-/* 把浮点数换算成整数千分位再格式化，避免启用 printf 浮点库。 */
-static void app_wave_format_milli(char *text,
-                                  size_t text_size,
-                                  float value)
-{
-    int32_t milli;
-
-    if ((!(value > -100000.0f)) || (!(value < 100000.0f)))
-    {
-        value = 0.0f;
-    }
-
-    milli = (int32_t)(value * 1000.0f
-                      + ((value >= 0.0f) ? 0.5f : -0.5f));
-
-    if (milli < 0)
-    {
-        (void)snprintf(text,
-                       text_size,
-                       "-%d.%03d",
-                       (int)((-milli) / 1000),
-                       (int)((-milli) % 1000));
-    }
-    else
-    {
-        (void)snprintf(text,
-                       text_size,
-                       "%d.%03d",
-                       (int)(milli / 1000),
-                       (int)(milli % 1000));
-    }
-}
 
 void app_wave_task(void)
 {
     uint32_t now_ms;
-    char speed_e_text[16];
-    char speed_m_text[16];
-    char speed_rpm_text[16];
-    char line[64];
-    int length;
+    float current_a;
+    uint8_t frame[APP_WAVE_FRAME_LEN];
+    static const uint8_t justfloat_tail[4] = { 0x00U, 0x00U, 0x80U, 0x7FU };
 
     if (g_app_init_ok == 0U)
     {
@@ -65,22 +31,18 @@ void app_wave_task(void)
     }
     s_last_tick_ms = now_ms;
 
-    app_wave_format_milli(speed_e_text, sizeof(speed_e_text), g_speed_e_rad_s);
-    app_wave_format_milli(speed_m_text, sizeof(speed_m_text), g_speed_m_rad_s);
-    app_wave_format_milli(speed_rpm_text, sizeof(speed_rpm_text), g_speed_rpm);
+    /*
+     * VOFA+ JustFloat：1 个 float32（小端）+ 帧尾 00 00 80 7F。
+     * 只发送 A 相电流 g_ia_a，单位 A；提高发送频率以保证采样密度。
+     */
+    current_a = g_ia_a;
 
-    /* VOFA+ FireWater：一行一帧，逗号分通道，换行结束。 */
-    length = snprintf(line,
-                      sizeof(line),
-                      "%s,%s,%s\r\n",
-                      speed_e_text,
-                      speed_m_text,
-                      speed_rpm_text);
+    (void)memcpy(frame, &current_a, sizeof(current_a));
+    (void)memcpy(&frame[sizeof(current_a)],
+                 justfloat_tail,
+                 sizeof(justfloat_tail));
 
-    if ((length > 0) && ((unsigned int)length < (unsigned int)sizeof(line)))
-    {
-        (void)bsp_debug_uart_send((const uint8_t *)line,
-                                  (uint16_t)length,
-                                  5U);
-    }
+    (void)bsp_debug_uart_send(frame,
+                              (uint16_t)APP_WAVE_FRAME_LEN,
+                              5U);
 }

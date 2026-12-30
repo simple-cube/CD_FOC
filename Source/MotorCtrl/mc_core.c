@@ -17,6 +17,7 @@ void mc_init(mc_t *self, const mc_params_t *params)
     self->enc_m_err_cnt = 0U;
     foc_pi_init(&self->pi_d, params->kp_i, params->ki_i, -params->mod_max * params->vbus_min_v / CD_SQRT3_F, params->mod_max * params->vbus_max_v / CD_SQRT3_F);
     foc_pi_init(&self->pi_q, params->kp_i, params->ki_i, -params->mod_max * params->vbus_min_v / CD_SQRT3_F, params->mod_max * params->vbus_max_v / CD_SQRT3_F);
+    foc_pi_init(&self->pi_speed,params->spd_kp_a_rad_s,params->spd_ki_a_rad_s2,-params->spd_i_max_a,params->spd_i_max_a);
     self->id_ref_a = 0.0f;
     self->iq_ref_a = 0.0f;
     self->i_alpha_a = 0.0f;
@@ -30,6 +31,7 @@ void mc_init(mc_t *self, const mc_params_t *params)
     self->fault_flags = MC_FAULT_NONE;
     self->pi_d.ts_s = params->ts_s;
     self->pi_q.ts_s = params->ts_s;
+    self->pi_speed.ts_s = 0.001f;
     foc_pi_set_kaw(&self->pi_d, params->kaw_i);
     foc_pi_set_kaw(&self->pi_q, params->kaw_i);
     foc_pi_reset(&self->pi_d);
@@ -73,6 +75,7 @@ void mc_disable(mc_t *self)
     self->iq_ref_a = 0.0f;
     foc_pi_reset(&self->pi_d);
     foc_pi_reset(&self->pi_q);
+    foc_pi_reset(&self->pi_speed);
 }
 
 void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
@@ -108,7 +111,7 @@ void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
     out->fault_flags = self->fault_flags;
 
     /* 故障或未使能时不重新检查去清故障，直接返回 50% */
-    if (self->mode != MC_MODE_CURRENT)
+    if ((self->mode != MC_MODE_CURRENT) && (self->mode != MC_MODE_SPEED))
     {
         return;
     }
@@ -140,4 +143,42 @@ void mc_step(mc_t *self, const mc_input_t *in, mc_output_t *out)
     mc_current_control(self, i_abc, out);
 
     out->fault_flags = self->fault_flags;
+}
+
+void mc_enable_speed(mc_t *self)
+{
+    if (self->is_initialized == 1) {
+        self->id_ref_a = 0.0f;
+        self->iq_ref_a = 0.0f;
+        self->vd_v = 0.0f;
+        self->vq_v = 0.0f;
+        self->v_alpha_v = 0.0f;
+        self->v_beta_v = 0.0f;
+        self->mode = MC_MODE_SPEED;
+        self->fault_flags = MC_FAULT_NONE;
+        self->speed_ref_m_rad_s = 0;
+        foc_pi_reset(&self->pi_d);
+        foc_pi_reset(&self->pi_q);
+        foc_pi_reset(&self->pi_speed);
+    }    
+}
+
+void mc_set_speed_ref(mc_t *self,float speed_ref_rad)
+{
+    self->speed_ref_m_rad_s = speed_ref_rad;
+}
+
+void mc_speed_step(mc_t *self)
+{
+    float speed_error;
+    float iq_ref;
+
+    if ((self == 0) || (self->mode != MC_MODE_SPEED))
+    {
+        return;
+    }
+
+    speed_error = self->speed_ref_m_rad_s - self->pll.vel_rad_s;
+    iq_ref = foc_pi_update(&self->pi_speed, speed_error);
+    mc_set_current_ref(self, 0.0f, iq_ref);
 }

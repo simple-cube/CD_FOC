@@ -79,7 +79,13 @@ void app_init(void)
 
     g_app_init_ok = 1U;
 #if !APP_OPENLOOP_TEST && !APP_ENCODER_ALIGN_TEST
-    curr_loop_start_current(0.7f);
+#if (APP_WORK_MODE == APP_MODE_CURRENT)
+    curr_loop_start_current(APP_IQ_REF_A);
+#elif (APP_WORK_MODE == APP_MODE_SPEED)
+    curr_loop_start_speed(APP_SPEED_REF_M_RAD_S);
+#else
+#error "Unsupported APP_WORK_MODE"
+#endif
 #endif
 #if APP_ENCODER_ALIGN_TEST
     {
